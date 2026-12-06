@@ -8,9 +8,10 @@ Los clientes pueden registrarse, iniciar sesión, consultar habitaciones y reser
 
 | Integrante | Matrícula |
 |---|---|
-| Kevin | 20253ds063 |
-| Felipe | 20253ds69 |
-| Pedro | 20253ds072 |
+| Kevin Rios Robles | 20253ds063 |
+| Luis Felipe Jimenez Quintero | 20253ds69 |
+| Pedro Gael Bahena Hernandez | 20253ds072 |
+| Josue Salvador Pantaleon Avila | 20243ds088 |
 
 ## Estructura del repositorio
 
