@@ -69,7 +69,7 @@ spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
 |---|---|---|
 | `spring.application.name` | Nombre de la aplicación | No |
 | `spring.datasource.url` | Dirección de conexión a MySQL: `localhost` (tu equipo), `3306` (puerto de MySQL) y `hotelDatabase` (**nombre de la base de datos**) | **Sí, si quieres otro nombre de base de datos o tu MySQL usa otro puerto** |
-| `spring.datasource.username` | Usuario de MySQL | Solo si tu usuario no es `root` |
+| `spring.datasource.username` | **Nombre de tu usuario de MySQL** (el usuario con el que entras a MySQL Workbench o a la consola de MySQL) | **Sí, ponlo tal cual lo tienes en tu equipo.** Por defecto MySQL usa `root`, pero si el tuyo se llama distinto, cámbialo |
 | `spring.datasource.password` | **Contraseña de tu MySQL** | **Sí, ponla tal cual la configuraste en tu equipo** |
 | `spring.jpa.hibernate.ddl-auto=update` | Crea y actualiza las tablas automáticamente según las entidades | No |
 | `spring.jpa.database-platform` | Indica que se usa MySQL | No |
@@ -82,13 +82,25 @@ spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
    spring.datasource.url=jdbc:mysql://localhost:3306/NOMBRE_DE_TU_BD?createDatabaseIfNotExist=true
    ```
 
-2. **Contraseña:** en `spring.datasource.password`, escribe la contraseña de tu usuario de MySQL.
+2. **Nombre de tu usuario (root):** en `spring.datasource.username`, escribe el nombre del usuario de MySQL de tu equipo. Normalmente es `root`, pero debe ser **el mismo usuario con el que entras a MySQL**.
+
+   ```properties
+   spring.datasource.username=root
+   ```
+
+   Si tu usuario se llama distinto (por ejemplo `admin` o `kevin`), cámbialo aquí:
+
+   ```properties
+   spring.datasource.username=TU_USUARIO
+   ```
+
+3. **Contraseña:** en `spring.datasource.password`, escribe la contraseña **de ese mismo usuario** de MySQL.
 
    ```properties
    spring.datasource.password=TU_CONTRASEÑA
    ```
 
-3. **Usuario** (opcional): si no usas `root`, cambia `spring.datasource.username`.
+> Si el usuario o la contraseña no coinciden con los de tu MySQL, el backend no arranca y muestra el error `Access denied for user`.
 
 > **No necesitas crear la base de datos a mano.** Gracias a `createDatabaseIfNotExist=true`, MySQL la crea al arrancar, y `ddl-auto=update` crea las tablas (`usuarios`, `habitaciones`, `reservaciones`, `movimientos`).
 
