@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Connect - Iniciar Sesión</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .btn-naranja {
+            background-color: #e66a35;
+            color: white;
+            border: none;
+        }
+        .btn-naranja:hover {
+            background-color: #cf5926;
+            color: white;
+        }
+
+        .nav-pills .nav-link {
+            color: #e66a35;
+        }
+        .nav-pills .nav-link.active,
+        .nav-pills .show > .nav-link {
+            background-color: #e66a35;
+            color: #fff;
+        }
+
+        a.link-naranja {
+            color: #e66a35;
+        }
+        a.link-naranja:hover {
+            color: #cf5926;
+        }
+        .form-control:focus {
+            border-color: #e66a35;
+            box-shadow: 0 0 0 0.25rem rgba(230, 106, 53, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-dark d-flex align-items-center min-vh-100">
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0">
+                <div class="card-header text-white text-center py-3" style="background-color: #1c1e21;">
+                    <img src="img/Logo_Hotel_Connect.png"
+                         alt="Logo Hotel Connect"
+                         height="76"
+                         class="rounded mb-2">
+                    <div class="small text-light">Acceso al Sistema Hotelero</div>
+                </div>
+                <div class="card-body p-4">
+
+                    <ul class="nav nav-pills nav-fill mb-4">
+                        <li class="nav-item">
+                            <button class="nav-link active fw-bold" id="tabLogin" onclick="mostrarFormulario('login')">Iniciar Sesión</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link fw-bold" id="tabRegistro" onclick="mostrarFormulario('registro')">Registrarse</button>
+                        </li>
+                    </ul>
+
+                    <div id="alertaMsg" class="alert d-none"></div>
+
+                    <form id="formLogin" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Correo Electrónico</label>
+                            <input type="email" id="loginCorreo" class="form-control" placeholder="ejemplo@hotel.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Contraseña</label>
+                            <input type="password" id="loginPassword" class="form-control" placeholder="Mínimo 6 caracteres" required>
+                        </div>
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-naranja fw-bold">Ingresar</button>
+                        </div>
+
+                    </form>
+
+                    <form id="formRegistro" class="d-none" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nombre Completo</label>
+                            <input type="text" id="regNombre" class="form-control" placeholder="Tu nombre completo" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Correo Electrónico</label>
+                            <input type="email" id="regCorreo" class="form-control" placeholder="correo@ejemplo.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Contraseña (mín. 6 caracteres)</label>
+                            <input type="password" id="regPassword" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Confirmar Contraseña</label>
+                            <input type="password" id="regConfirmar" class="form-control" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-naranja fw-bold">Crear Cuenta de Cliente</button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <a href="index.html" class="text-decoration-none small link-naranja">← Volver al inicio sin iniciar sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="js/login.js"></script>
+</body>
+</html>

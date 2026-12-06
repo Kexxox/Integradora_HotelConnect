@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Connect - Reservar</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+    <a class="navbar-brand d-flex align-items-center py-1" href="index.html">
+        <img src="img/Logo_Hotel_Connect.png"
+             alt="Logo Hotel Connect"
+             height="60"
+             class="rounded">
+    </a>
+    <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="index.html">Inicio</a>
+        <a class="nav-link" href="habitaciones.html">Habitaciones</a>
+        <a class="nav-link active" href="reservar.html">Reservar Ahora</a>
+        <a class="nav-link text-warning" href="bitacora.html">Admin (Bitácora)</a>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Módulo de Cotización y Reservación en Línea</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form id="formReserva">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nombre Completo del Huésped</label>
+                            <input type="text" id="nombreCliente" class="form-control" placeholder="Ej. Pedro Gael Bahena" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tipo de Habitación</label>
+                            <select id="tipoHabitacion" class="form-select" onchange="calcularTotal()">
+                                <option value="Deluxe King Room" data-precio="199">Deluxe King Room ($199 / noche)</option>
+                                <option value="Premier Suite" data-precio="349">Premier Suite ($349 / noche)</option>
+                                <option value="Family Room" data-precio="259">Family Room ($259 / noche)</option>
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Fecha Check-In</label>
+                                <input type="date" id="fechaCheckIn" class="form-control" onchange="calcularTotal()" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Fecha Check-Out</label>
+                                <input type="date" id="fechaCheckOut" class="form-control" onchange="calcularTotal()" required>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-secondary d-flex justify-content-between align-items-center">
+                            <span>Total estimado de estancia:</span>
+                            <strong class="fs-4 text-primary">$<span id="totalMostrar">199</span> USD</strong>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg fw-bold">Confirmar Reservación</button>
+                        </div>
+                    </form>
+
+                    <div id="alertaExito" class="alert alert-success mt-4 d-none">
+                        <h5 class="alert-heading fw-bold">¡Reservación Registrada con Éxito!</h5>
+                        <p id="detalleFolio" class="mb-2"></p>
+                        <hr>
+                        <a href="bitacora.html" class="btn btn-sm btn-dark">Ver movimiento apilado en Bitácora Admin →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/reservar.js"></script>
+</body>
+</html>

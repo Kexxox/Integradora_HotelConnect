@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Connect - Inicio</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)),
+            url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1350&q=80') center/cover;
+            color: white;
+            padding: 110px 0;
+        }
+        .btn-naranja { background-color: #e66a35; color: white; border: none; }
+        .btn-naranja:hover { background-color: #cf5926; color: white; }
+    </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+    <a class="navbar-brand d-flex align-items-center py-1" href="index.html">
+        <img src="img/Logo_Hotel_Connect.png"
+             alt="Logo Hotel Connect"
+             height="60"
+             class="rounded">
+    </a>
+    <div class="navbar-nav ms-auto">
+        <a class="nav-link active" href="index.html">Inicio</a>
+        <a class="nav-link" href="habitaciones.html">Habitaciones</a>
+        <a class="nav-link" href="reservar.html">Reservar Ahora</a>
+        <a class="nav-link text-warning fw-bold" href="login.html">Iniciar Sesión / Admin</a>
+    </div>
+</nav>
+
+<header class="hero text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Vive el Lujo, Conectado.</h1>
+        <p class="lead mb-4">Reserva tu estancia perfecta sin esfuerzo.</p>
+        <a href="reservar.html" class="btn btn-naranja btn-lg px-4 fw-bold">Reservar Ahora</a>
+    </div>
+</header>
+
+<div class="container" style="margin-top: -40px;">
+    <div class="card shadow p-4">
+        <form action="habitaciones.html" class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label fw-bold">Entrada</label>
+                <input type="date" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold">Salida</label>
+                <input type="date" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold">Huéspedes</label>
+                <select class="form-select">
+                    <option>1 Adulto</option>
+                    <option selected>2 Adultos</option>
+                    <option>Familia (4 personas)</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-grid">
+                <button type="submit" class="btn btn-naranja fw-bold py-2">Buscar Disponibilidad</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<section class="container my-5">
+    <h3 class="fw-bold mb-4">Habitaciones y Suites Destacadas</h3>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Deluxe">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Deluxe King Room</h5>
+                    <p class="card-text text-muted">Habitación Deluxe con Cama King, Wi-Fi y vista al mar.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">Desde $199/noche</span>
+                        <a href="categoria.html?tipo=Deluxe%20King%20Room" class="btn btn-outline-secondary btn-sm">Saber Más</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Premier">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Premier Suite</h5>
+                    <p class="card-text text-muted">Suite Premier con balcón privado, jacuzzi y concierge.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">Desde $349/noche</span>
+                        <a href="categoria.html?tipo=Premier%20Suite" class="btn btn-outline-secondary btn-sm">Saber Más</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Family">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Family Room</h5>
+                    <p class="card-text text-muted">Habitación Familiar con cocineta y acceso a alberca.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">Desde $259/noche</span>
+                        <a href="categoria.html?tipo=Family%20Room" class="btn btn-outline-secondary btn-sm">Saber Más</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>
